@@ -42,7 +42,16 @@ function Mascote({ small = false }: { small?: boolean }) {
   return (
     <div className={`relative isolate overflow-hidden bg-[#080910] ${small ? 'min-h-[260px] rounded-2xl border border-white/10' : 'h-full min-h-[320px] sm:min-h-[420px]'}`}>
       {failed ? <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,#2826b5,transparent_70%)] text-center"><span className="font-display text-5xl font-bold text-[#faff56]">VID-IA.</span></div> :
-        <img src="/mascote.webp" alt="Mascote da VID-IA: estátua clássica com coroa cravejada, óculos pixelados e bola de chiclete rosa" width="1280" height="1024" onError={() => setFailed(true)} loading={small ? 'lazy' : 'eager'} fetchPriority={small ? 'auto' : 'high'} className={`absolute inset-0 h-full w-full object-cover ${small ? 'object-[50%_30%]' : 'object-[50%_36%]'}`}/>}
+        <img
+          src="/fotos/foto-vid-ia.png"
+          alt="Mascote da VID-IA: estátua clássica com coroa cravejada, óculos pixelados e bola de chiclete rosa"
+          width="474"
+          height="474"
+          onError={() => setFailed(true)}
+          loading={small ? 'lazy' : 'eager'}
+          fetchPriority={small ? 'auto' : 'high'}
+          className={`absolute inset-0 h-full w-full object-cover ${small ? 'object-[50%_30%]' : 'object-[50%_36%]'}`}
+        />}
       <div aria-hidden="true" className={`absolute inset-0 ${small ? 'bg-gradient-to-t from-[#080910]/80 via-transparent' : 'bg-[linear-gradient(90deg,#080910_0%,transparent_20%,transparent_87%,#080910_100%),linear-gradient(0deg,#080910_0%,transparent_22%,transparent_89%,#080910_100%)]'}`}/>
       <Spark className={`absolute text-[#faff56] ${small ? 'right-5 top-5 w-9' : 'left-[14%] top-[19%] w-8 sm:w-11'}`}/>
       {!small && <>
@@ -275,6 +284,7 @@ export default function App() {
         <div className={`space-y-2 text-sm ${muted}`}><p>Lagarto/SE · Atendemos todo o Brasil</p><p>Atendimento por agendamento</p><p>vidai.online</p></div>
         <div className="flex flex-col items-start">
           <a href="mailto:ronemarquesteci@gmail.com" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="mail" size={18}/>ronemarquesteci@gmail.com</a>
+          <a href="mailto:contato@agenciavidai.online" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="mail" size={18}/>contato@agenciavidai.online</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="instagram" size={18}/>@agenciavidai</a>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="wa" size={18}/>(79) 98125-4140</a>
         </div>
