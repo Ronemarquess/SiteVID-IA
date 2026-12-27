@@ -283,8 +283,7 @@ export default function App() {
         <div><Logo/><p className="mt-2 text-sm font-bold">VID-IA | Design & Publicidade</p></div>
         <div className={`space-y-2 text-sm ${muted}`}><p>Lagarto/SE · Atendemos todo o Brasil</p><p>Atendimento por agendamento</p><p>vidai.online</p></div>
         <div className="flex flex-col items-start">
-          <a href="mailto:ronemarquesteci@gmail.com" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="mail" size={18}/>ronemarquesteci@gmail.com</a>
-          <a href="mailto:contato@agenciavidai.online" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="mail" size={18}/>contato@agenciavidai.online</a>
+          <a href="mailto:contatos@agenciavidai.online" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="mail" size={18}/>contatos@agenciavidai.online</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="instagram" size={18}/>@agenciavidai</a>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm hover:text-[#faff56]"><Icon name="wa" size={18}/>(79) 98125-4140</a>
         </div>
