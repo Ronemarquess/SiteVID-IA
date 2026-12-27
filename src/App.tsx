@@ -40,19 +40,19 @@ function Heading({ label, children }: { label: string; children: ReactNode }) {
 function Mascote({ small = false }: { small?: boolean }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className={`relative isolate overflow-hidden bg-[#080910] ${small ? 'min-h-[260px] rounded-2xl border border-white/10' : 'h-full min-h-[320px] sm:min-h-[420px]'}`}>
+    <div className={`relative isolate overflow-hidden bg-[#0A0A0F] ${small ? 'min-h-[260px] rounded-2xl border border-white/10' : 'h-full min-h-[320px] sm:min-h-[420px]'}`}>
       {failed ? <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,#2826b5,transparent_70%)] text-center"><span className="font-display text-5xl font-bold text-[#faff56]">VID-IA.</span></div> :
         <img
           src="/fotos/foto-vid-ia.png"
           alt="Mascote da VID-IA: estátua clássica com coroa cravejada, óculos pixelados e bola de chiclete rosa"
           width="474"
-          height="474"
+          height="499"
           onError={() => setFailed(true)}
           loading={small ? 'lazy' : 'eager'}
           fetchPriority={small ? 'auto' : 'high'}
-          className={`absolute inset-0 h-full w-full object-cover ${small ? 'object-[50%_30%]' : 'object-[50%_36%]'}`}
+          className={`absolute inset-0 h-full w-full object-contain ${small ? 'object-center' : 'object-[55%_50%]'}`}
         />}
-      <div aria-hidden="true" className={`absolute inset-0 ${small ? 'bg-gradient-to-t from-[#080910]/80 via-transparent' : 'bg-[linear-gradient(90deg,#080910_0%,transparent_20%,transparent_87%,#080910_100%),linear-gradient(0deg,#080910_0%,transparent_22%,transparent_89%,#080910_100%)]'}`}/>
+      <div aria-hidden="true" className={`absolute inset-0 ${small ? 'bg-gradient-to-t from-[#0A0A0F]/80 via-transparent' : 'bg-[linear-gradient(90deg,#0A0A0F_0%,transparent_20%,transparent_87%,#0A0A0F_100%),linear-gradient(0deg,#0A0A0F_0%,transparent_22%,transparent_89%,#0A0A0F_100%)]'}`}/>
       <Spark className={`absolute text-[#faff56] ${small ? 'right-5 top-5 w-9' : 'left-[14%] top-[19%] w-8 sm:w-11'}`}/>
       {!small && <>
         <Spark className="absolute right-[9%] top-[26%] w-5 text-[#ff54ad] sm:w-7"/>
@@ -176,16 +176,16 @@ function QuoteForm() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const marquee = ['Design', 'Publicidade', 'Redes sociais', 'Tráfego pago', 'Sites']
+  const marquee = ['PUBLICIDADE', 'REDES SOCIAIS', 'TRÁFEGO PAGO', 'SITES', 'DESIGN']
   return <>
     <a href="#conteudo" className="sr-only z-[100] bg-[#faff56] p-3 text-black focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Ir para o conteúdo</a>
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080910]/95 backdrop-blur-md" onKeyDown={(event) => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus() } }}>
-      <div className={`${shell} flex h-[73px] items-center justify-between gap-4`}>
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0F]/95 backdrop-blur-md" onKeyDown={(event) => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus() } }}>
+      <div className={`${shell} grid h-[73px] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]`}>
         <Logo/>
-        <nav aria-label="Menu principal" className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <nav aria-label="Menu principal" className="hidden items-center justify-self-center gap-4 lg:flex xl:gap-6">
           {menu.map(([label, id], index) => <a key={id} href={`#${id}`} className={`flex min-h-11 items-center text-sm font-semibold hover:text-[#faff56] ${index === 0 ? 'text-[#faff56]' : 'text-[#dedee7]'}`}>{label}</a>)}
         </nav>
-        <div className="hidden lg:block"><LinkButton href={whatsapp}>Orçamento sem compromisso</LinkButton></div>
+        <div className="hidden justify-self-end lg:block"><LinkButton href={whatsapp}>Orçamento sem compromisso</LinkButton></div>
         <button type="button" ref={menuButton} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen(!menuOpen)} className="grid size-11 place-items-center rounded-lg border border-white/20 lg:hidden"><Icon name={menuOpen ? 'close' : 'menu'}/></button>
       </div>
       <nav id="menu-mobile" aria-label="Menu móvel" hidden={!menuOpen} className="absolute inset-x-0 top-full max-h-[calc(100dvh-73px)] overflow-auto border-b border-white/20 bg-[#111118] px-5 py-3 lg:hidden">
@@ -199,7 +199,7 @@ export default function App() {
           <div className="relative z-10 motion-safe:animate-[enter_.65s_ease-out_both]">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#454656] bg-[#111118] px-3 py-1.5 font-mono text-sm font-semibold tracking-[.055em] text-white uppercase"><Icon name="pin" size={15}/> Lagarto/SE <span className="text-[#faff56]">•</span> Todo o Brasil</p>
             <h1 className="font-display text-[clamp(3rem,7vw,5.75rem)] leading-[.95] font-extrabold tracking-[-.076em]">
-              Design &<br/>publicidade<br/><span className="text-[#faff56]">para o seu<br className="hidden lg:block"/> negócio<span className="text-[#ff55ae]">.</span></span>
+              Design &<br/>publicidade<br/><span className="text-[#e5ff00]">para o seu<br className="hidden lg:block"/> negócio<span className="text-[#ff2e93]">.</span></span>
             </h1>
             <p className={`mt-6 max-w-[430px] text-[17px] leading-relaxed ${muted}`}>Redes sociais, sites e tráfego pago pra sua empresa vender mais. Atendemos todo o Brasil.</p>
             <div className="mt-7 flex flex-wrap gap-3"><LinkButton href={whatsapp} icon="wa">Pedir orçamento no WhatsApp</LinkButton><LinkButton href={catalogo} kind="dark">Ver catálogo</LinkButton></div>
@@ -210,7 +210,7 @@ export default function App() {
         </div>
       </section>
 
-      <div className="relative isolate overflow-hidden bg-[#2526d5] py-3 text-white" aria-label={marquee.join(', ')}>
+      <div className="relative isolate overflow-hidden bg-[#2563eb] py-3 text-white" aria-label={marquee.join(', ')}>
         <div aria-hidden="true" className="flex w-max animate-[marquee_27s_linear_infinite]">
           {[0, 1].map((part) => <div className="flex shrink-0 items-center" key={part}>{[0, 1, 2, 3].flatMap((copy) => marquee.map((word) => <span key={`${copy}-${word}`} className="flex items-center gap-5 pr-5 font-display text-[17px] font-extrabold tracking-[.1em] whitespace-nowrap uppercase sm:text-xl">{word}<Spark className="w-4 text-[#faff56]"/></span>))}</div>)}
         </div>
